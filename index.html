@@ -3,64 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manga Abécédaire</title>
+<title>Frisk — Lettre maudite</title>
 
 <style>
+:root{
+  --bg:#0b0c10;
+  --card:#12141c;
+  --text:#e9ecf1;
+  --muted:#a6adbb;
+  --accent:#6ee7ff;
+  --danger:#ff5c7a;
+}
+
+*{box-sizing:border-box}
+
 body{
   margin:0;
-  font-family: system-ui, sans-serif;
-  background:#0b0c10;
-  color:#e9ecf1;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
-main{max-width:520px;margin:auto;padding:16px}
-.card{
-  background:#12141c;
-  border-radius:16px;
+
+main{
+  max-width:520px;
+  margin:auto;
   padding:16px;
-  margin-bottom:12px;
 }
+
+header.site{
+  text-align:center;
+  margin: 6px 0 14px;
+}
+
+header.site h1{
+  margin:0;
+  font-size:1.85rem;
+  letter-spacing:.2px;
+}
+
+header.site .subtitle{
+  color:var(--muted);
+  margin-top:6px;
+  font-size:1rem;
+}
+
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+}
+
 .hidden{display:none}
+
 button{
   width:100%;
-  padding:12px;
+  padding:14px;
   border-radius:12px;
   border:none;
   font-weight:700;
   cursor:pointer;
 }
-.primary{background:#6ee7ff;color:#000}
-.danger{background:#ff5c7a;color:#000}
-.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#1a1d2b;margin-right:8px}
-.big{font-size:4rem;font-weight:900;text-align:center}
-.malus{font-size:1.6rem;font-weight:800;text-align:center;margin-top:10px}
-.note{color:#a6adbb;text-align:center;margin-top:8px}
-.timer{font-size:2.5rem;text-align:center}
-.actions{display:flex;gap:10px;margin-top:12px}
+
+.primary{background:var(--accent); color:#000}
+.danger{background:var(--danger); color:#000}
+
+.pill{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:999px;
+  background:#1a1d2b;
+  margin-right:8px;
+  font-size:.9rem;
+}
+
+.big{
+  font-size:4rem;
+  font-weight:900;
+  text-align:center;
+  margin:16px 0;
+}
+
+.malus{
+  font-size:1.6rem;
+  font-weight:800;
+  text-align:center;
+}
+
+.note{
+  color:var(--muted);
+  text-align:center;
+  margin-top:8px;
+}
+
+.timer{
+  font-size:2.5rem;
+  text-align:center;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
 .actions button{width:50%}
-small{color:#a6adbb}
+
+small{color:var(--muted)}
 </style>
 </head>
 
 <body>
 <main>
 
+<!-- ✅ TITRE GLOBAL (ne disparaît jamais, hors des cartes) -->
+<header class="site">
+  <h1>Frisk — Lettre maudite</h1>
+  <div class="subtitle">Le jeu manga où chaque lettre peut te condamner</div>
+</header>
+
 <!-- START -->
-<div class="card" id="start">
-  <h1>Manga Abécédaire</h1>
-  <p>Jeu oral – aucune saisie</p>
-  <button class="primary" id="startBtn">Démarrer</button>
-  <p style="margin-top:10px">
+<section class="card" id="start">
+  <button class="primary" id="startBtn">Démarrer la partie</button>
+
+  <p style="margin-top:12px;text-align:center">
     <small>
       Drop rates : Aucun 25% • 10s 10% • 5s 5% • 2 20% • 3 10% • Solo 10% • Two letter 10% • End letter 10%
     </small>
   </p>
-</div>
+</section>
 
 <!-- GAME -->
-<div class="card hidden" id="game">
-  <div>
+<section class="card hidden" id="game">
+  <div style="margin-bottom:10px">
     <span class="pill" id="round">Manche 1</span>
-    <span class="pill" id="remaining">Restantes: 26</span>
+    <span class="pill" id="remaining">Restantes : 26</span>
   </div>
 
   <div class="big" id="letters">A</div>
@@ -68,7 +144,7 @@ small{color:#a6adbb}
   <div class="malus" id="malus">Aucun</div>
   <div class="note hidden" id="note"></div>
 
-  <div class="hidden" id="timerBox">
+  <div class="hidden" id="timerBox" style="margin-top:10px">
     <div class="timer" id="timer">10</div>
     <button id="timerBtn">Start</button>
   </div>
@@ -77,162 +153,79 @@ small{color:#a6adbb}
     <button class="primary" id="nextBtn">Manche suivante</button>
     <button class="danger" id="resetBtn">Reset</button>
   </div>
-</div>
+</section>
 
 <!-- END -->
-<div class="card hidden" id="end">
-  <h2>Fin 🎉</h2>
-  <p>Score : <b id="score"></b></p>
-  <button class="primary" id="restartBtn">Rejouer</button>
-</div>
+<section class="card hidden" id="end">
+  <h2 style="margin:0 0 6px; text-align:center;">Fin de partie ☠️</h2>
+  <p style="text-align:center;color:var(--muted);margin:0;">Jusqu’où êtes-vous allés ?</p>
+
+  <p style="text-align:center;margin-top:12px">
+    Score : <b id="score"></b>
+  </p>
+
+  <button class="primary" id="restartBtn" style="margin-top:12px">
+    Rejouer
+  </button>
+</section>
 
 <script>
 /* =====================================================
-   CONFIG DES MALUS — SEULE ZONE À MODIFIER
-   (ajouter un malus = ajouter un objet)
+   CONFIG DES MALUS (SEULE ZONE À MODIFIER)
 ===================================================== */
 
 const MALUS = [
-  {
-    label: "Aucun Malus",
-    weight: 25,
-    setup(state){
-      state.letters = [drawLetter()];
-    }
-  },
-  {
-    label: "10s",
-    weight: 10,
-    setup(state){
-      state.letters = [drawLetter()];
-      state.timerSeconds = 10;
-    }
-  },
-  {
-    label: "5s",
-    weight: 5,
-    setup(state){
-      state.letters = [drawLetter()];
-      state.timerSeconds = 5;
-    }
-  },
-  {
-    label: "2",
-    weight: 20,
-    setup(state){
-      state.letters = [drawLetter()];
-      state.note = "Nommer 2 personnages";
-    }
-  },
-  {
-    label: "3",
-    weight: 10,
-    setup(state){
-      state.letters = [drawLetter()];
-      state.note = "Nommer 3 personnages";
-    }
-  },
-  {
-    label: "Solo",
-    weight: 10,
-    setup(state){
-      state.letters = [drawLetter()];
-      state.note = "Choisissez un joueur au hasard : il joue seul";
-    }
-  },
-  {
-    label: "2 Lettres",
-    weight: 10,
-    setup(state){
-      const a = drawLetter();
-      const b = pick(state.used); // lettre déjà tirée
-      state.letters = b ? [a, b] : [a];
-      state.note = "1 personnage par lettre (personnages différents)";
-    }
-  },
-  {
-    label: "Fini par",
-    weight: 10,
-    setup(state){
-      state.letters = [drawLetter()];
-      state.note = "Trouver un personnage qui FINIT par la lettre (tout mangas confondus)";
-    }
-  }
+  { label:"Aucun", weight:25, setup:s=>s.letters=[drawLetter()] },
+  { label:"10s", weight:10, setup:s=>{s.letters=[drawLetter()]; s.timer=10;} },
+  { label:"5s", weight:5, setup:s=>{s.letters=[drawLetter()]; s.timer=5;} },
+  { label:"2", weight:20, setup:s=>{s.letters=[drawLetter()]; s.note="Nommer 2 personnages";} },
+  { label:"3", weight:10, setup:s=>{s.letters=[drawLetter()]; s.note="Nommer 3 personnages";} },
+  { label:"Solo", weight:10, setup:s=>{s.letters=[drawLetter()]; s.note="Un joueur au hasard joue seul";} },
+  { label:"Two letter", weight:10, setup:s=>{
+      const a=drawLetter(), b=pick(s.used);
+      s.letters=b?[a,b]:[a];
+      s.note="1 réponse par lettre (différentes)";
+  }},
+  { label:"End letter", weight:10, setup:s=>{
+      s.letters=[drawLetter()];
+      s.note="Trouver un perso qui finit par la lettre (tout manga ok)";
+  }},
 ];
 
 /* =====================================================
    ENGINE
 ===================================================== */
 
-const ui = {
-  start: start,
-  game: game,
-  end: end,
-  round: round,
-  remaining: remaining,
-  letters: letters,
-  malus: malus,
-  note: note,
-  timerBox: timerBox,
-  timer: timer,
-  score: score
-};
+let state={}, timerId=null, t=0;
 
-let state = {};
-let t = 10, timerId = null;
-
-function init(){
-  reset();
-  startBtn.onclick = startGame;
-  nextBtn.onclick = nextRound;
-  resetBtn.onclick = reset;
-  restartBtn.onclick = reset;
-  timerBtn.onclick = toggleTimer;
-}
+const $=id=>document.getElementById(id);
 
 function reset(){
   stopTimer();
-  state = {
-    round: 0,
-    remaining: alphabet(),
-    used: [],
-    letters: [],
-    note: "",
-    timerSeconds: null,
-    currentMalus: null
-  };
-  start.classList.remove("hidden");
-  game.classList.add("hidden");
-  end.classList.add("hidden");
+  state={round:0,remaining:alphabet(),used:[],letters:[],note:"",timer:0,currentMalus:null};
+
+  $("start").classList.remove("hidden");
+  $("game").classList.add("hidden");
+  $("end").classList.add("hidden");
 }
 
 function startGame(){
-  start.classList.add("hidden");
-  game.classList.remove("hidden");
+  $("start").classList.add("hidden");
+  $("end").classList.add("hidden");
+  $("game").classList.remove("hidden");
   nextRound();
 }
 
 function nextRound(){
   stopTimer();
-
-  if(!state.remaining.length){
-    endGame();
-    return;
-  }
+  if(!state.remaining.length) return endGame();
 
   state.round++;
-  state.note = "";
-  state.timerSeconds = null;
+  state.note="";
+  state.timer=0;
 
-  // 1ère manche toujours "Aucun"
-  const malus =
-    state.round === 1
-      ? MALUS[0]
-      : pickWeighted(MALUS);
-
+  const malus = (state.round===1) ? MALUS[0] : pickWeighted(MALUS);
   state.currentMalus = malus;
-
-  // Le malus décide lui-même quoi faire
   malus.setup(state);
 
   render();
@@ -240,58 +233,44 @@ function nextRound(){
 
 function endGame(){
   stopTimer();
-  game.classList.add("hidden");
-  end.classList.remove("hidden");
-  score.textContent = state.used.length;
+  $("game").classList.add("hidden");
+  $("end").classList.remove("hidden");
+  $("score").textContent = state.used.length;
 }
-
-/* =====================================================
-   RENDER
-===================================================== */
 
 function render(){
-  round.textContent = "Manche " + state.round;
-  remaining.textContent = "Restantes: " + state.remaining.length;
+  $("round").textContent = "Manche " + state.round;
+  $("remaining").textContent = "Restantes : " + state.remaining.length;
 
-  letters.textContent = state.letters.join(" + ");
-  malus.textContent = state.currentMalus.label;
+  $("letters").textContent = state.letters.join(" + ");
+  $("malus").textContent = state.currentMalus.label;
 
-  note.textContent = state.note;
-  note.classList.toggle("hidden", !state.note);
+  $("note").textContent = state.note;
+  $("note").classList.toggle("hidden", !state.note);
 
-  timerBox.classList.toggle("hidden", !state.timerSeconds);
-  if (state.timerSeconds) {
-    timer.textContent = String(state.timerSeconds);
-    timerBtn.textContent = "Start";
+  $("timerBox").classList.toggle("hidden", !state.timer);
+  if(state.timer){
+    $("timer").textContent = state.timer;
+    $("timerBtn").textContent = "Start";
   }
 }
 
-/* =====================================================
-   TIMER (dépend de state.timerSeconds)
-===================================================== */
-
+/* TIMER */
 function toggleTimer(){
-  // Pas de timer sur ce malus
-  if(!state.timerSeconds) return;
+  if(!state.timer) return;
 
-  // Pause
-  if(timerId) {
-    stopTimer();
-    return;
-  }
+  if(timerId) return stopTimer();
 
-  // Start
-  t = state.timerSeconds;
-  timer.textContent = t;
-  timerBtn.textContent = "Pause";
+  t = state.timer;
+  $("timer").textContent = t;
+  $("timerBtn").textContent = "Pause";
 
   timerId = setInterval(()=>{
     t--;
-    timer.textContent = t;
-
-    if(t <= 0){
+    $("timer").textContent = t;
+    if(t<=0){
       stopTimer();
-      timer.textContent = "0";
+      $("timer").textContent = "0";
       navigator.vibrate?.(200);
     }
   },1000);
@@ -299,41 +278,36 @@ function toggleTimer(){
 
 function stopTimer(){
   clearInterval(timerId);
-  timerId = null;
-  if (timerBtn) timerBtn.textContent = "Start";
+  timerId=null;
+  if($("timerBtn")) $("timerBtn").textContent="Start";
 }
 
-/* =====================================================
-   UTILS
-===================================================== */
-
-function alphabet(){
-  return Array.from({length:26},(_,i)=>String.fromCharCode(65+i));
-}
-
+/* UTILS */
+function alphabet(){return Array.from({length:26},(_,i)=>String.fromCharCode(65+i))}
 function drawLetter(){
-  const i = Math.floor(Math.random() * state.remaining.length);
-  const l = state.remaining.splice(i,1)[0];
+  const i=Math.floor(Math.random()*state.remaining.length);
+  const l=state.remaining.splice(i,1)[0];
   state.used.push(l);
   return l;
 }
-
-function pick(arr){
-  return arr.length ? arr[Math.floor(Math.random()*arr.length)] : null;
-}
-
+function pick(a){return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function pickWeighted(list){
-  const total = list.reduce((s,m)=>s + (m.weight || 0), 0);
-  let r = Math.random() * total;
-  for(const m of list){
-    r -= (m.weight || 0);
-    if(r < 0) return m;
-  }
+  const total=list.reduce((s,m)=>s+m.weight,0);
+  let r=Math.random()*total;
+  for(const m of list){ r-=m.weight; if(r<0) return m; }
   return list[0];
 }
 
-init();
+/* EVENTS */
+$("startBtn").onclick=startGame;
+$("nextBtn").onclick=nextRound;
+$("resetBtn").onclick=reset;
+$("restartBtn").onclick=reset;
+$("timerBtn").onclick=toggleTimer;
+
+reset();
 </script>
+
 </main>
 </body>
 </html>
