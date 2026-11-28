@@ -1,0 +1,165 @@
+/* ============================================================
+   Manga BCD / Lettre maudite — spécifique
+   Le commun est dans theme.css (chargé avant).
+   ============================================================ */
+
+:root {
+  --accent:      #f4a261;  /* orange — couleur de la carte du hub */
+  --accent-ink:  #0a0e1a;
+  --accent-text: #f4a261;
+
+  --danger: #ff5c7a;
+
+  /* Pilotées par les classes .danger-0 … .danger-5 sur <body> :
+     plus la partie dure, plus la brume rouge monte. */
+  --danger-glow:  0.06;
+  --danger-speed: 7.5s;
+  --fog:          0.03;
+}
+
+body {
+  background-image:
+    radial-gradient(120% 100% at 100% 0%, rgba(255,92,122,var(--danger-glow)), transparent 70%);
+  transition: background 650ms ease;
+}
+
+/* Brume rouge animée — s'intensifie avec le niveau de danger */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,84,122,var(--fog)), transparent 37%),
+    radial-gradient(circle at 82% 12%, rgba(255,30,50,calc(var(--fog) * 0.7)), transparent 44%);
+  mix-blend-mode: screen;
+  animation: dangerBreath var(--danger-speed) ease-in-out infinite;
+}
+
+@keyframes dangerBreath {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  50%      { transform: scale(1.03); opacity: 1; }
+}
+
+body.danger-0 { --danger-glow: 0.06; --fog: 0.03; --danger-speed: 7.5s; }
+body.danger-1 { --danger-glow: 0.12; --fog: 0.06; --danger-speed: 6.4s; }
+body.danger-2 { --danger-glow: 0.20; --fog: 0.09; --danger-speed: 5.3s; }
+body.danger-3 { --danger-glow: 0.28; --fog: 0.13; --danger-speed: 4.2s; }
+body.danger-4 { --danger-glow: 0.38; --fog: 0.19; --danger-speed: 3.2s; }
+body.danger-5 { --danger-glow: 0.52; --fog: 0.28; --danger-speed: 2.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* Les vagues et le contenu passent au-dessus de la brume */
+.waves-top, .waves-bottom, header, main, footer { position: relative; z-index: 1; }
+
+main {
+  display: flex;
+  justify-content: center;
+}
+
+.game {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Cartes d'écran ===== */
+.card { padding: 20px; }
+
+#start .btn-primary,
+#end .btn-primary { width: 100%; }
+
+#game { min-height: 430px; }
+#game:not(.hidden) { display: flex; flex-direction: column; }
+
+/* ===== En-tête de manche ===== */
+.manche-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* ===== Lettre tirée ===== */
+.big {
+  font-size: clamp(3rem, 18vw, 5rem);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.1;
+  margin: 16px 0;
+  color: var(--text);
+}
+
+.malus {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--accent-text);
+}
+
+.note {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+  min-height: 2.8em;
+}
+
+/* ===== Chrono ===== */
+#timerBox {
+  margin-top: 10px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* visibility (et non display) : la hauteur reste réservée, rien ne saute */
+.timerBox-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.timer {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ===== Actions ===== */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.actions > button { flex: 1; min-width: 0; }
+
+/* Le Reset est destructif : on le teinte en rouge sans sortir du système */
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger:hover { background: var(--danger); color: #0a0e1a; }
+
+.drop-rates {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.fin-titre { text-align: center; font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+.fin-note  { text-align: center; color: var(--muted); }
+.fin-score { text-align: center; margin: 16px 0; font-size: 1.1rem; }
+.fin-score b { color: var(--accent-text); font-size: 1.6rem; }
